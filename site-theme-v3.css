@@ -298,3 +298,27 @@ body,
     box-shadow .42s ease,
     transform .2s ease;
 }
+
+
+/* Reveal the next color theme as a circle expanding from the theme button. */
+html.theme-wiping *,
+html.theme-wiping *::before,
+html.theme-wiping *::after {
+  transition: none !important;
+}
+::view-transition-old(root) {
+  animation: none;
+  z-index: 0;
+}
+::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-circle-reveal 850ms cubic-bezier(.22,.75,.22,1) both;
+}
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-wipe-x, 50vw) var(--theme-wipe-y, 50vh));
+  }
+  to {
+    clip-path: circle(200vmax at var(--theme-wipe-x, 50vw) var(--theme-wipe-y, 50vh));
+  }
+}
