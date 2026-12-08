@@ -1,70 +1,115 @@
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   const header = document.querySelector(".header");
-  const navLinks = document.querySelectorAll(".nav a[href^='#']");
-  const sections = document.querySelectorAll("section[id]");
+  const nav = document.querySelector(".nav");
+  const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
+  const navIndicator = document.querySelector(".nav__indicator");
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
 
-  const updateHeaderShadow = () => {
-    if (!header) return;
-    header.classList.toggle("header--scrolled", window.scrollY > 12);
-  };
+  function moveIndicatorTo(targetLink) {
+    if (!nav || !navIndicator) return;
 
-  const updateActiveSection = () => {
-    const scrollPos = window.scrollY + 140;
-    let currentId = "";
+    if (!targetLink) {
+      navIndicator.classList.remove("is-visible");
+      return;
+    }
 
-    sections.forEach((section) => {
-      if (scrollPos >= section.offsetTop) {
-        currentId = section.getAttribute("id") || "";
+    const navRect = nav.getBoundingClientRect();
+    const linkRect = targetLink.getBoundingClientRect();
+    const left = linkRect.left - navRect.left;
+    const width = linkRect.width;
+
+    navIndicator.style.width = `${width}px`;
+    navIndicator.style.transform = `translateX(${left}px)`;
+    navIndicator.classList.add("is-visible");
+  }
+
+  function updateActiveSection() {
+    const headerHeight = header ? header.offsetHeight : 68;
+    const triggerLine = window.scrollY + headerHeight + 120;
+
+    let currentLink = null;
+    for (const section of sections) {
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+      if (triggerLine >= top && triggerLine < bottom) {
+        currentLink = navLinks.find(
+          (link) => link.getAttribute("href") === `#${section.id}`
+        ) || null;
+        break;
       }
-    });
+    }
 
     navLinks.forEach((link) => {
-      const targetId = (link.getAttribute("href") || "").replace("#", "");
-      link.classList.toggle("is-active", Boolean(currentId) && targetId === currentId);
+      link.classList.toggle("is-active", link === currentLink);
     });
-  };
 
-  updateHeaderShadow();
+    moveIndicatorTo(currentLink);
+  }
+
+  function handleScroll() {
+    if (header) {
+      header.classList.toggle("header--scrolled", window.scrollY > 12);
+    }
+    updateActiveSection();
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("mouseenter", () => moveIndicatorTo(link));
+    link.addEventListener("focus", () => moveIndicatorTo(link));
+  });
+
+  if (nav) {
+    nav.addEventListener("mouseleave", () => {
+      const activeLink = navLinks.find((link) => link.classList.contains("is-active")) || null;
+      moveIndicatorTo(activeLink);
+    });
+  }
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  window.addEventListener("resize", updateActiveSection);
+  window.addEventListener("load", updateActiveSection);
   updateActiveSection();
 
-  window.addEventListener("scroll", () => {
-    updateHeaderShadow();
-    updateActiveSection();
-  }, { passive: true });
-
+  // Логика выдвижного блока заявки и предзаполнения тарифа
   const toggleBtn = document.getElementById("toggleBookingBtn");
   const closeBtn = document.getElementById("closeBookingBtn");
   const drawer = document.getElementById("bookingDrawer");
+  const tariffSelect = document.querySelector("#leadForm select[name='tariff']");
   const leadForm = document.getElementById("leadForm");
   const formStatus = document.getElementById("formStatus");
-  const tariffSelect = leadForm ? leadForm.querySelector("select[name='tariff']") : null;
 
-  const openDrawer = ({ focusName = true } = {}) => {
-    if (!drawer) return;
-    drawer.hidden = false;
-    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
+  function openDrawer(selectedTariffText) {
+    if (!drawer || !toggleBtn) return;
 
-    drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    if (focusName && leadForm) {
-      const nameInput = leadForm.querySelector("input[name='name']");
-      if (nameInput) {
-        setTimeout(() => nameInput.focus(), 350);
+    if (selectedTariffText && tariffSelect) {
+      const normalized = selectedTariffText.toLowerCase();
+      const matchedOption = Array.from(tariffSelect.options).find((opt) =>
+        normalized.includes(opt.text.split("—")[0].trim().toLowerCase().slice(0, 18))
+      );
+      if (matchedOption) {
+        tariffSelect.value = matchedOption.value;
       }
     }
-  };
 
-  const closeDrawer = () => {
-    if (!drawer) return;
+    drawer.hidden = false;
+    toggleBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeDrawer() {
+    if (!drawer || !toggleBtn) return;
     drawer.hidden = true;
-    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
-  };
+    toggleBtn.setAttribute("aria-expanded", "false");
+  }
 
   if (toggleBtn && drawer) {
     toggleBtn.addEventListener("click", () => {
-      if (drawer.hidden) {
-        openDrawer();
-      } else {
+      const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+      if (isExpanded) {
         closeDrawer();
+      } else {
+        openDrawer();
       }
     });
   }
@@ -73,81 +118,50 @@ document.addEventListener("DOMContentLoaded", () => {
     closeBtn.addEventListener("click", closeDrawer);
   }
 
-  document.querySelectorAll("a[href='#bottom-cta']").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const card = link.closest(".tariff-card");
-      const titleEl = card ? card.querySelector("h3") : null;
-
-      if (tariffSelect && titleEl) {
-        const cardTitle = titleEl.textContent.trim();
-        const matchedOption = Array.from(tariffSelect.options).find((opt) =>
-          opt.textContent.toLowerCase().includes(cardTitle.toLowerCase().slice(0, 24))
-        );
-        if (matchedOption) {
-          tariffSelect.value = matchedOption.value;
-        }
-      }
-
-      e.preventDefault();
-      openDrawer();
+  // Открытие формы и подстановка тарифа при клике на "Записаться" в карточке тарифа
+  document.querySelectorAll(".tariff-card .btn").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      const card = event.currentTarget.closest(".tariff-card");
+      const title = card ? card.querySelector("h3")?.textContent?.trim() : "";
+      openDrawer(title);
     });
   });
 
+  // Отправка формы через Formspree
   if (leadForm) {
-    const nameInput = leadForm.querySelector("input[name='name']");
-    const contactInput = leadForm.querySelector("input[name='contact']");
-
-    if (nameInput) {
-      nameInput.addEventListener("invalid", () => {
-        nameInput.setCustomValidity(nameInput.validity.valueMissing ? "Укажите, как к вам обращаться" : "");
-      });
-      nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
-    }
-
-    if (contactInput) {
-      contactInput.addEventListener("invalid", () => {
-        contactInput.setCustomValidity(
-          contactInput.validity.valueMissing ? "Укажите ваш Telegram или телефон" : ""
-        );
-      });
-      contactInput.addEventListener("input", () => contactInput.setCustomValidity(""));
-    }
-
-    leadForm.addEventListener("submit", async (e) => {
-      const honeypot = leadForm.querySelector("input[name='_gotcha']");
-
-      if (honeypot && honeypot.value.trim() !== "") {
-        e.preventDefault();
-        if (formStatus) formStatus.textContent = "Заявка отправлена.";
-        leadForm.reset();
-        return;
+    leadForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (formStatus) {
+        formStatus.textContent = "Отправляем заявку...";
       }
 
-      e.preventDefault();
-      if (formStatus) formStatus.textContent = "Отправляем заявку...";
+      const submitBtn = leadForm.querySelector("button[type='submit']");
+      if (submitBtn) submitBtn.disabled = true;
 
       try {
         const response = await fetch(leadForm.action, {
           method: "POST",
           body: new FormData(leadForm),
-          headers: { Accept: "application/json" }
+          headers: { Accept: "application/json" },
         });
 
         if (response.ok) {
+          leadForm.reset();
           if (formStatus) {
             formStatus.textContent = "Заявка отправлена! Я свяжусь с вами в ближайшее время.";
           }
-          leadForm.reset();
         } else {
           if (formStatus) {
-            formStatus.textContent = "Не удалось отправить заявку. Попробуйте позже или напишите в Telegram.";
+            formStatus.textContent = "Не удалось отправить заявку. Попробуйте ещё раз или напишите напрямую.";
           }
         }
       } catch {
         if (formStatus) {
-          formStatus.textContent = "Ошибка сети. Проверьте подключение или напишите в Telegram.";
+          formStatus.textContent = "Ошибка сети. Проверьте подключение к интернету и попробуйте снова.";
         }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
   }
-});
+})();
