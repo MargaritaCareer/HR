@@ -228,3 +228,105 @@
   .career-route__step small { font-size: .58rem; }
   .career-sticker { right: 1px; }
 }
+
+
+/* Smooth native anchor scrolling and a gentle color transition between themes. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body,
+.header,
+.header--scrolled,
+.nav,
+.nav a,
+.logo,
+.hero,
+.hero__content,
+.hero__visual,
+.career-board,
+.career-board__brand,
+.career-board__count,
+.career-board__intro,
+.career-board__intro h2,
+.career-board__intro p,
+.career-route__step,
+.career-route__step strong,
+.career-route__step small,
+.career-sticker,
+.metric-card,
+.section,
+.section__head,
+.section__head h2,
+.section__head p,
+.expert-card,
+.expert-card__content,
+.expert-card__content h3,
+.expert-card__content p,
+.card,
+.card h3,
+.card p,
+.tariff-card__price,
+.cta__box,
+.cta__box h2,
+.cta__box p,
+.booking-drawer__inner,
+.field,
+.field input,
+.field select,
+.field textarea,
+.footer {
+  transition:
+    color .42s ease,
+    background-color .42s ease,
+    border-color .42s ease,
+    box-shadow .42s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .header,
+  .header--scrolled,
+  .nav,
+  .nav a,
+  .logo,
+  .hero,
+  .hero__content,
+  .hero__visual,
+  .career-board,
+  .career-board__brand,
+  .career-board__count,
+  .career-board__intro,
+  .career-board__intro h2,
+  .career-board__intro p,
+  .career-route__step,
+  .career-route__step strong,
+  .career-route__step small,
+  .career-sticker,
+  .metric-card,
+  .section,
+  .section__head,
+  .section__head h2,
+  .section__head p,
+  .expert-card,
+  .expert-card__content,
+  .expert-card__content h3,
+  .expert-card__content p,
+  .card,
+  .card h3,
+  .card p,
+  .tariff-card__price,
+  .cta__box,
+  .cta__box h2,
+  .cta__box p,
+  .booking-drawer__inner,
+  .field,
+  .field input,
+  .field select,
+  .field textarea,
+  .footer {
+    transition-duration: .01ms;
+  }
+}
