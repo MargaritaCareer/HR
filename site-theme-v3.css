@@ -312,7 +312,8 @@ html.theme-wiping *::after {
 }
 ::view-transition-new(root) {
   z-index: 1;
-  animation: theme-circle-reveal 850ms cubic-bezier(.22,.75,.22,1) both;
+  animation: theme-circle-reveal 1150ms cubic-bezier(.4,0,.2,1) both;
+  filter: drop-shadow(0 0 8px rgba(97,197,225,.24));
 }
 @keyframes theme-circle-reveal {
   from {
