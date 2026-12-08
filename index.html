@@ -292,6 +292,14 @@
   <script>
     (() => {
       let activeFrame = 0;
+      let originalScrollBehavior = "";
+
+      const restoreNativeScroll = () => {
+        if (!activeFrame) return;
+        cancelAnimationFrame(activeFrame);
+        activeFrame = 0;
+        document.documentElement.style.scrollBehavior = originalScrollBehavior;
+      };
 
       document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener("click", (event) => {
@@ -313,14 +321,19 @@
             window.history.pushState(null, "", hash);
           }
 
-          if (activeFrame) cancelAnimationFrame(activeFrame);
+          restoreNativeScroll();
 
+          const root = document.documentElement;
           const startY = window.scrollY;
           const headerHeight = document.querySelector(".header")?.offsetHeight || 0;
           const targetY = Math.max(0, target.getBoundingClientRect().top + startY - headerHeight - 12);
           const distance = targetY - startY;
+          if (Math.abs(distance) < 2) return;
+
           const duration = Math.min(900, Math.max(420, Math.abs(distance) * 0.45));
           let startTime = 0;
+          originalScrollBehavior = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
 
           const animate = (time) => {
             if (!startTime) startTime = time;
@@ -334,12 +347,16 @@
               activeFrame = requestAnimationFrame(animate);
             } else {
               activeFrame = 0;
+              root.style.scrollBehavior = originalScrollBehavior;
             }
           };
 
           activeFrame = requestAnimationFrame(animate);
         });
       });
+
+      window.addEventListener("wheel", restoreNativeScroll, { passive: true });
+      window.addEventListener("touchstart", restoreNativeScroll, { passive: true });
     })();
   </script>
 </body>
