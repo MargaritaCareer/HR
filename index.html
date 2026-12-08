@@ -289,6 +289,58 @@
   </footer>
 
   <script src="site-theme-v3.js"></script>
-  <script src="site-smooth-scroll-v2.js"></script>
+  <script>
+    (() => {
+      let activeFrame = 0;
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const hash = link.getAttribute("href");
+          if (!hash || hash === "#") return;
+
+          let targetId;
+          try {
+            targetId = decodeURIComponent(hash.slice(1));
+          } catch (error) {
+            return;
+          }
+
+          const target = document.getElementById(targetId);
+          if (!target) return;
+
+          event.preventDefault();
+          if (window.location.hash !== hash) {
+            window.history.pushState(null, "", hash);
+          }
+
+          if (activeFrame) cancelAnimationFrame(activeFrame);
+
+          const startY = window.scrollY;
+          const headerHeight = document.querySelector(".header")?.offsetHeight || 0;
+          const targetY = Math.max(0, target.getBoundingClientRect().top + startY - headerHeight - 12);
+          const distance = targetY - startY;
+          const duration = Math.min(900, Math.max(420, Math.abs(distance) * 0.45));
+          let startTime = 0;
+
+          const animate = (time) => {
+            if (!startTime) startTime = time;
+            const progress = Math.min((time - startTime) / duration, 1);
+            const eased = progress < 0.5
+              ? 4 * progress * progress * progress
+              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+            window.scrollTo(0, startY + distance * eased);
+            if (progress < 1) {
+              activeFrame = requestAnimationFrame(animate);
+            } else {
+              activeFrame = 0;
+            }
+          };
+
+          activeFrame = requestAnimationFrame(animate);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
