@@ -6,6 +6,16 @@
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
+  let pendingNavLink = null;
+
+  function getNavTargetY(link) {
+    const target = link ? document.querySelector(link.getAttribute("href")) : null;
+    if (!target) return null;
+    const headerHeight = header ? header.offsetHeight : 68;
+    const requestedY = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+    const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    return Math.max(0, Math.min(maxScrollY, requestedY));
+  }
 
   function moveIndicatorTo(targetLink) {
     if (!nav || !navIndicator) return;
@@ -41,11 +51,20 @@
       }
     }
 
+    let indicatorLink = currentLink;
+    if (pendingNavLink) {
+      const requestedY = getNavTargetY(pendingNavLink);
+      indicatorLink = pendingNavLink;
+      if (requestedY === null || Math.abs(window.scrollY - requestedY) <= 24) {
+        pendingNavLink = null;
+      }
+    }
+
     navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link === currentLink);
+      link.classList.toggle("is-active", link === indicatorLink);
     });
 
-    moveIndicatorTo(currentLink);
+    moveIndicatorTo(indicatorLink);
   }
 
   function handleScroll() {
@@ -58,14 +77,30 @@
   navLinks.forEach((link) => {
     link.addEventListener("mouseenter", () => moveIndicatorTo(link));
     link.addEventListener("focus", () => moveIndicatorTo(link));
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      pendingNavLink = link;
+      navLinks.forEach((item) => item.classList.toggle("is-active", item === link));
+      moveIndicatorTo(link);
+    });
   });
 
   if (nav) {
     nav.addEventListener("mouseleave", () => {
       const activeLink = navLinks.find((link) => link.classList.contains("is-active")) || null;
-      moveIndicatorTo(activeLink);
+      moveIndicatorTo(pendingNavLink || activeLink);
     });
   }
+
+  function releasePendingNavLink() {
+    if (!pendingNavLink) return;
+    pendingNavLink = null;
+    updateActiveSection();
+  }
+
+  window.addEventListener("wheel", releasePendingNavLink, { passive: true });
+  window.addEventListener("touchstart", releasePendingNavLink, { passive: true });
 
   window.addEventListener("scroll", handleScroll, { passive: true });
   window.addEventListener("resize", updateActiveSection);
