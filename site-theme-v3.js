@@ -80,13 +80,12 @@
   const leadForm = document.getElementById("leadForm");
   const formStatus = document.getElementById("formStatus");
 
-  function openDrawer(selectedTariffText) {
+  function openDrawer(tariffKey) {
     if (!drawer || !toggleBtn) return;
 
-    if (selectedTariffText && tariffSelect) {
-      const normalized = selectedTariffText.toLowerCase();
-      const matchedOption = Array.from(tariffSelect.options).find((opt) =>
-        normalized.includes(opt.text.split("—")[0].trim().toLowerCase().slice(0, 18))
+    if (tariffKey && tariffSelect) {
+      const matchedOption = Array.from(tariffSelect.options).find(
+        (option) => option.dataset.tariff === tariffKey
       );
       if (matchedOption) {
         tariffSelect.value = matchedOption.value;
@@ -122,8 +121,7 @@
   document.querySelectorAll(".tariff-card .btn").forEach((btn) => {
     btn.addEventListener("click", (event) => {
       const card = event.currentTarget.closest(".tariff-card");
-      const title = card ? card.querySelector("h3")?.textContent?.trim() : "";
-      openDrawer(title);
+      openDrawer(card?.dataset.tariff);
     });
   });
 
