@@ -21,13 +21,16 @@
   <header class="header">
     <div class="container header__inner">
       <a class="logo" href="#top">CAREER LAB HR</a>
-      <nav class="nav" aria-label="Навигация по разделам">
+      <nav class="nav" id="siteNav" aria-label="Навигация по разделам">
         <a href="#about">Обо мне</a>
         <a href="#help">С чем помогу</a>
         <a href="#formats">Тарифы</a>
         <span class="nav__indicator" aria-hidden="true"></span>
       </nav>
-<button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Включить тёмную тему" aria-pressed="false" title="Включить тёмную тему">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Включить тёмную тему" aria-pressed="false" title="Включить тёмную тему">
         <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.4A8.4 8.4 0 0 1 8.6 3.9 8.5 8.5 0 1 0 20.1 15.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span class="theme-toggle__text">Тёмная тема</span>
