@@ -141,6 +141,7 @@ a {
 .btn--secondary {
   background: var(--surface-alt);
   color: var(--text);
+  width: fit-content;
 }
 
 .btn--secondary:hover {
@@ -159,7 +160,7 @@ a {
 
 .hero__grid {
   display: grid;
-  grid-template-columns: 1.45fr 0.95fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: start;
 }
@@ -214,6 +215,10 @@ a {
 
 .expert-card {
   padding: 24px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
 }
 
 .expert-card__photo {
@@ -225,7 +230,7 @@ a {
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  margin-bottom: 18px;
+  margin-bottom: 0;
 }
 
 .expert-card__meta {
@@ -447,6 +452,7 @@ a {
 
 @media (max-width: 900px) {
   .hero__grid,
+  .expert-card,
   .cards {
     grid-template-columns: 1fr;
   }
