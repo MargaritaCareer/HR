@@ -7,7 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=blue-gold-2" />
+  <script>
+    try {
+      if (localStorage.getItem("career-lab-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="style.css?v=blue-gold-dark-v3" />
 </head>
 <body>
   <header class="header">
@@ -19,6 +26,11 @@
         <a href="#formats">Тарифы</a>
         <span class="nav__indicator" aria-hidden="true"></span>
       </nav>
+<button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Включить тёмную тему" aria-pressed="false" title="Включить тёмную тему">
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.4A8.4 8.4 0 0 1 8.6 3.9 8.5 8.5 0 1 0 20.1 15.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="theme-toggle__text">Тёмная тема</span>
+      </button>
       <a class="btn btn--primary" href="#bottom-cta">Записаться</a>
     </div>
   </header>
@@ -39,20 +51,25 @@
           </div>
         </div>
 
-        <aside class="hero__visual" aria-label="Карьерный маршрут от опыта к новой цели">
-          <div class="hero-visual__top"><span>CAREER LAB HR</span><span class="hero-visual__index">01 <i></i> 03</span></div>
-          <div class="hero-visual__canvas" aria-hidden="true">
-            <div class="hero-visual__sun"></div>
-            <div class="hero-visual__orbit hero-visual__orbit--one"></div>
-            <div class="hero-visual__orbit hero-visual__orbit--two"></div>
-            <span class="hero-visual__point hero-visual__point--one"></span>
-            <span class="hero-visual__point hero-visual__point--two"></span>
-            <div class="hero-visual__center"><span>ВАШ СЛЕДУЮЩИЙ ШАГ</span><strong>Новый<br>уровень</strong></div>
-            <span class="hero-visual__label hero-visual__label--one">опыт</span>
-            <span class="hero-visual__label hero-visual__label--two">цель</span>
+        <aside class="hero__visual" aria-label="Этапы карьерного маршрута">
+          <div class="career-board">
+            <div class="career-board__header">
+              <div class="career-board__brand"><span>CL</span><div><strong>CAREER LAB</strong><small>ПЕРСОНАЛЬНАЯ СТРАТЕГИЯ</small></div></div>
+              <span class="career-board__count">01 <i></i> 03</span>
+            </div>
+            <div class="career-board__intro">
+              <span>ВАШ КАРЬЕРНЫЙ МАРШРУТ</span>
+              <h2>Опыт превращается<br>в ясную цель</h2>
+              <p>Три шага, чтобы увидеть свою ценность и выбрать направление.</p>
+            </div>
+            <div class="career-route">
+              <div class="career-route__step"><span class="career-route__number">01</span><div><strong>Опыт</strong><small>Собрать достижения</small></div><i>↗</i></div>
+              <div class="career-route__step"><span class="career-route__number">02</span><div><strong>Позиционирование</strong><small>Показать свою ценность</small></div><i>↗</i></div>
+              <div class="career-route__step"><span class="career-route__number">03</span><div><strong>Следующий шаг</strong><small>Составить план действий</small></div><i>↗</i></div>
+            </div>
+            <div class="career-board__footer"><span></span>СТРАТЕГИЯ <i></i> УВЕРЕННОСТЬ <i></i> РЕЗУЛЬТАТ</div>
           </div>
-          <div class="hero-visual__note"><span class="hero-visual__quote" aria-hidden="true">“</span><p>Ясное позиционирование меняет то, как рынок видит вашу ценность.</p></div>
-          <div class="hero-visual__bottom"><span>СТРАТЕГИЯ</span><i></i><span>УВЕРЕННОСТЬ</span><i></i><span>РЕЗУЛЬТАТ</span></div>
+          <div class="career-sticker"><span>+</span><strong>Ваша карьера<br>в новом фокусе</strong></div>
         </aside>
 
         <div class="metrics">
