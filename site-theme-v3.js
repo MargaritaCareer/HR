@@ -200,8 +200,33 @@
   if (themeToggleBtn) {
     setSiteTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
     themeToggleBtn.addEventListener("click", () => {
-      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      setSiteTheme(nextTheme);
+      const root = document.documentElement;
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      const applyTheme = () => setSiteTheme(nextTheme);
+
+      if (typeof document.startViewTransition !== "function") {
+        applyTheme();
+        return;
+      }
+
+      const buttonRect = themeToggleBtn.getBoundingClientRect();
+      root.style.setProperty("--theme-wipe-x", `${buttonRect.left + buttonRect.width / 2}px`);
+      root.style.setProperty("--theme-wipe-y", `${buttonRect.top + buttonRect.height / 2}px`);
+      root.classList.add("theme-wiping");
+
+      const cleanUp = () => {
+        root.classList.remove("theme-wiping");
+        root.style.removeProperty("--theme-wipe-x");
+        root.style.removeProperty("--theme-wipe-y");
+      };
+
+      try {
+        const transition = document.startViewTransition(applyTheme);
+        transition.finished.then(cleanUp, cleanUp);
+      } catch (error) {
+        cleanUp();
+        applyTheme();
+      }
     });
   }
 
