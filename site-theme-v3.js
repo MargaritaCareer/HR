@@ -205,4 +205,38 @@
     });
   }
 
+  // Mobile navigation menu
+  const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+  const siteNav = document.getElementById("siteNav");
+
+  function setMobileMenuOpen(isOpen) {
+    if (!mobileMenuToggle || !siteNav) return;
+    siteNav.classList.toggle("is-open", isOpen);
+    mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
+    mobileMenuToggle.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+  }
+
+  if (mobileMenuToggle && siteNav) {
+    mobileMenuToggle.addEventListener("click", () => {
+      const isOpen = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+      setMobileMenuOpen(!isOpen);
+    });
+
+    siteNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMobileMenuOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".header")) setMobileMenuOpen(false);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) setMobileMenuOpen(false);
+    });
+  }
+
 })();
