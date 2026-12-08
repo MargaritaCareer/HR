@@ -164,4 +164,45 @@
       }
     });
   }
+  // Переключатель светлой и тёмной темы
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+  const themeToggleText = themeToggleBtn?.querySelector(".theme-toggle__text");
+
+  function setSiteTheme(theme, persist = true) {
+    const isDark = theme === "dark";
+
+    if (isDark) {
+      document.documentElement.dataset.theme = "dark";
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+
+    if (themeToggleBtn) {
+      const nextThemeLabel = isDark ? "Включить светлую тему" : "Включить тёмную тему";
+      themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+      themeToggleBtn.setAttribute("aria-label", nextThemeLabel);
+      themeToggleBtn.title = nextThemeLabel;
+    }
+
+    if (themeToggleText) {
+      themeToggleText.textContent = isDark ? "Светлая тема" : "Тёмная тема";
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem("career-lab-theme", isDark ? "dark" : "light");
+      } catch (error) {
+        // Theme still works for the current page if storage is unavailable.
+      }
+    }
+  }
+
+  if (themeToggleBtn) {
+    setSiteTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+    themeToggleBtn.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      setSiteTheme(nextTheme);
+    });
+  }
+
 })();
