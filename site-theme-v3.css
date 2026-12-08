@@ -150,3 +150,81 @@
   .career-board__intro h2 { font-size: 1.55rem; }
   .career-sticker { right: -3px; bottom: 12px; padding: 10px 12px; }
 }
+
+
+/* Mobile navigation */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+.mobile-menu-toggle span {
+  width: 16px;
+  height: 1.7px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.mobile-menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(6.5px) rotate(45deg); }
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.mobile-menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6.5px) rotate(-45deg); }
+
+@media (max-width: 760px) {
+  .header__inner { position: relative; }
+  .mobile-menu-toggle { display: grid; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 18px;
+    right: 18px;
+    z-index: 20;
+    min-height: 0;
+    padding: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 18px 18px;
+    background: var(--surface);
+    box-shadow: 0 18px 36px rgba(10,31,55,.16);
+  }
+  .nav.is-open { display: flex; }
+  .nav a,.nav a:hover,.nav a.is-active {
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 11px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .nav a:hover,.nav a.is-active { color: var(--accent); background: var(--surface-alt); }
+  .nav__indicator { display: none; }
+  :root[data-theme="dark"] .mobile-menu-toggle { color: var(--text); border-color: var(--border); background: var(--surface); }
+  .hero__content { min-width: 0; }
+  .hero__visual { max-width: 460px; width: 100%; }
+  .metrics { width: 100%; }
+}
+@media (max-width: 420px) {
+  .container { padding: 0 14px; }
+  .header__inner { gap: 7px; }
+  .logo { font-size: .73rem; gap: 6px; }
+  .logo::before { width: 31px; height: 31px; font-size: .64rem; }
+  .mobile-menu-toggle,.theme-toggle { width: 36px; min-width: 36px; height: 36px; }
+  .header__inner > .btn { padding: 9px 10px; font-size: .72rem; }
+  .hero__visual { padding-left: 0; padding-right: 0; }
+  .career-board { padding: 19px 15px 16px; }
+  .career-route__step { grid-template-columns: 31px minmax(0,1fr) 25px; gap: 8px; padding: 8px; }
+  .career-route__step strong { font-size: .7rem; }
+  .career-route__step small { font-size: .58rem; }
+  .career-sticker { right: 1px; }
+}
