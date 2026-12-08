@@ -1,0 +1,243 @@
+/* Visitor flow: help → relevant offers → booking. Uses the existing brand and theme tokens. */
+[hidden] { display: none !important; }
+html { scroll-padding-top: 96px; }
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  inset: .6rem auto auto .6rem;
+  z-index: 100;
+  padding: .65rem 1rem;
+  border-radius: .6rem;
+  background: var(--surface);
+  color: var(--text);
+  transform: translateY(calc(-100% - 1rem));
+}
+.skip-link:focus { transform: none; }
+#top:focus, #formatsTitle:focus, #bookingTitle:focus { outline: none; }
+.nav { gap: clamp(.85rem, 2vw, 1.65rem); }
+.nav a { white-space: nowrap; }
+:where(a[href], button, summary) { -webkit-tap-highlight-color: transparent; }
+.theme-toggle { flex-shrink: 0; }
+.theme-toggle:focus:not(:focus-visible) { outline: none; }
+@media (hover: none), (pointer: coarse) {
+  .theme-toggle:is(:hover, :active),
+  :root[data-theme="dark"] .theme-toggle:is(:hover, :active) {
+    border-color: var(--border);
+    transform: none;
+  }
+}
+.hero h1 { font-size: clamp(2.4rem, 4.7vw, 4rem); text-wrap: balance; }
+.hero .lead, .metric-card p, .cta__box p { color: #e2e8ee; }
+.metric-card p { font-size: .9rem; }
+.hero__actions .btn--primary { background: #e8bd54; color: #19304e; }
+.hero__actions .btn--primary:hover { background: #f2d284; }
+
+.service-card { display: flex; flex-direction: column; }
+.service-card p { margin-bottom: 1.1rem; }
+.service-card__link, .tariff-assist a {
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: .12em;
+  text-underline-offset: .22em;
+}
+.service-card__link { margin: auto auto -.35rem 0; padding-block: .6rem; }
+.service-card__link:hover, .tariff-assist a:hover { color: var(--accent); }
+
+.tariff-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  margin: -1rem 0 1.35rem;
+}
+.tariff-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+.filter-chip {
+  min-height: 44px;
+  padding: .44rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-chip:hover { border-color: var(--accent); }
+.filter-chip[aria-pressed="true"] { border-color: var(--accent); color: var(--surface); background: var(--text); }
+.tariff-count { margin: 0; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.tariff-card { min-height: auto; gap: .85rem; }
+.tariff-card h3 { min-height: auto; margin: 0; font-size: 1.19rem; }
+.tariff-card p { margin: 0; font-size: 1rem; }
+.offer-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  padding: .25rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--surface-alt);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.tariff-card .offer-result { margin-block: .1rem .4rem; flex: 1; }
+.offer-result strong { display: block; margin-bottom: .15rem; color: var(--text); }
+.tariff-card__price { margin-top: 0; gap: .7rem; }
+.price-old, :root[data-theme="dark"] .price-old { color: var(--muted); }
+.tariff-card .btn { margin-top: 0; min-height: 44px; }
+.tariff-assist { margin: 1.35rem 0 0; color: var(--muted); }
+
+.process-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 1.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.process-list li {
+  display: flex;
+  gap: .9rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.process-list__step {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  color: var(--forest);
+  background: #e8bd54;
+  font-weight: 750;
+}
+:root[data-theme="dark"] .process-list__step { color: #19304e; }
+.process-list h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.process-list p { margin: 0; color: var(--muted); }
+
+.faq-layout { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 1.25fr); gap: 1.5rem 3rem; }
+.faq-layout .section__head { margin-bottom: 0; }
+.faq-list { display: grid; gap: .55rem; }
+.faq-list details {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.faq-list details[open] { border-color: var(--accent); }
+.faq-list summary {
+  position: relative;
+  min-height: 48px;
+  padding: .8rem 2.75rem .8rem 1rem;
+  border-radius: 14px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 650;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "";
+  position: absolute;
+  right: 1.15rem;
+  top: 1.2rem;
+  width: .56rem;
+  height: .56rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.faq-list details[open] summary::after { transform: translateY(.2rem) rotate(225deg); }
+.faq-list p { margin: 0; padding: 0 1rem .95rem; color: var(--muted); }
+.faq-list summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.booking-note { margin: 0 0 1.25rem; color: var(--muted); }
+.booking-close { min-height: 44px; }
+.form-status[data-state="error"] { color: #9c2c32; }
+.form-status[data-state="success"] { color: #20694d; }
+:root[data-theme="dark"] .form-status[data-state="error"] { color: #ffabb0; }
+:root[data-theme="dark"] .form-status[data-state="success"] { color: #a4e0bb; }
+
+@media (max-width: 980px) {
+  html { scroll-padding-top: 94px; }
+  .header__inner { position: relative; }
+  .nav-enhanced .mobile-menu-toggle { display: grid; }
+  .nav-enhanced .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 18px;
+    right: 18px;
+    z-index: 20;
+    min-height: 0;
+    padding: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 18px 18px;
+    background: var(--surface);
+    box-shadow: 0 18px 36px rgba(10,31,55,.16);
+  }
+  .nav-enhanced .nav.is-open { display: flex; }
+  .nav-enhanced .nav a { display: flex; align-items: center; min-height: 46px; padding: 0 14px; border-radius: 11px; }
+  .nav-enhanced .nav a.is-active { color: var(--text); background: var(--surface-alt); }
+  .nav__indicator { display: none; }
+  .mobile-menu-toggle, .theme-toggle { min-width: 44px; width: 44px; min-height: 44px; height: 44px; }
+  .theme-toggle__text { display: none; }
+  .header-booking { min-height: 44px; }
+  html:not(.nav-enhanced) .header__inner { flex-wrap: wrap; padding-block: .45rem; }
+  html:not(.nav-enhanced) .nav {
+    display: flex;
+    position: static;
+    order: 10;
+    flex: 1 0 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 0;
+    gap: .55rem .85rem;
+    flex-wrap: wrap;
+    padding: .25rem 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  html:not(.nav-enhanced) :is(.mobile-menu-toggle,.theme-toggle) { display: none; }
+}
+@media (max-width: 760px) {
+  .process-list { grid-template-columns: 1fr; }
+  .faq-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+  html { scroll-padding-top: 82px; }
+  .hero .lead { font-size: 1rem; }
+  .hero__content { padding-top: 0; }
+  .hero__grid { gap: 22px; }
+  .hero h1 { font-size: clamp(2.15rem, 10.1vw, 3.15rem); }
+  .hero__visual { order: 1; }
+  .metric-card { min-height: 0; padding: .75rem; }
+  .metric-card__value { font-size: 1.5rem; }
+  .tariff-card { padding: 1.2rem; }
+  .tariff-tools { align-items: flex-start; }
+  .header__inner > .header-booking { font-size: .82rem; padding-inline: .62rem; }
+  .booking-drawer__head { gap: .5rem; }
+}
+@media (max-width: 360px) {
+  .logo::before { display: none; }
+  .hero__actions .btn { padding-inline: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  ::view-transition-new(root), ::view-transition-old(root) { animation: none !important; }
+}
+
+.career-route__step { grid-template-columns: auto minmax(0, 1fr); }

@@ -7,12 +7,14 @@
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
   let pendingNavLink = null;
+  let pendingNavTimer;
 
   function getNavTargetY(link) {
     const target = link ? document.querySelector(link.getAttribute("href")) : null;
     if (!target) return null;
     const headerHeight = header ? header.offsetHeight : 68;
-    const requestedY = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+    const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || headerHeight;
+    const requestedY = target.getBoundingClientRect().top + window.scrollY - scrollPadding;
     const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     return Math.max(0, Math.min(maxScrollY, requestedY));
   }
@@ -61,7 +63,10 @@
     }
 
     navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link === indicatorLink);
+      const isCurrent = link === indicatorLink;
+      link.classList.toggle("is-active", isCurrent);
+      if (isCurrent) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
 
     moveIndicatorTo(indicatorLink);
@@ -78,11 +83,16 @@
     link.addEventListener("mouseenter", () => moveIndicatorTo(link));
     link.addEventListener("focus", () => moveIndicatorTo(link));
     link.addEventListener("click", (event) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
+      if (!canFollowHere(event)) return;
+      event.preventDefault();
+      if (mobileMenuToggle?.getAttribute("aria-expanded") === "true") {
+        setMobileMenuOpen(false);
+      }
       pendingNavLink = link;
-      navLinks.forEach((item) => item.classList.toggle("is-active", item === link));
-      moveIndicatorTo(link);
+      clearTimeout(pendingNavTimer);
+      pendingNavTimer = setTimeout(releasePendingNavLink, 1000);
+      updateActiveSection();
+      goToSection(link.hash);
     });
   });
 
@@ -101,64 +111,130 @@
 
   window.addEventListener("wheel", releasePendingNavLink, { passive: true });
   window.addEventListener("touchstart", releasePendingNavLink, { passive: true });
+  window.addEventListener("popstate", releasePendingNavLink);
 
   window.addEventListener("scroll", handleScroll, { passive: true });
   window.addEventListener("resize", updateActiveSection);
   window.addEventListener("load", updateActiveSection);
   updateActiveSection();
 
-  // Логика выдвижного блока заявки и предзаполнения тарифа
+  function canFollowHere(event) {
+    return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  }
+
+  function goToSection(hash) {
+    const section = document.getElementById(hash.slice(1));
+    if (!section) return;
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    const heading = section.querySelector("h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    section.scrollIntoView({ block: "start" });
+  }
+
+  // One group of filters; the unenhanced page still shows every tariff.
+  const cards = Array.from(document.querySelectorAll(".tariff-card"));
+  const filterBar = document.getElementById("tariffTools");
+  const filters = Array.from(document.querySelectorAll("[data-filter]"));
+  const tariffCount = document.getElementById("tariffCount");
+
+  function showCategory(category) {
+    if (!filters.some((filter) => filter.dataset.filter === category)) return;
+    let visibleCount = 0;
+    for (const card of cards) {
+      const match = category === "all" || card.dataset.categories.split(" ").includes(category);
+      card.hidden = !match;
+      if (match) visibleCount++;
+    }
+    filters.forEach((filter) => {
+      filter.setAttribute("aria-pressed", String(filter.dataset.filter === category));
+    });
+    if (tariffCount) tariffCount.textContent = `Найдено: ${visibleCount} из ${cards.length}`;
+  }
+
+  if (filterBar) filterBar.hidden = false;
+  filters.forEach((filter) => filter.addEventListener("click", () => showCategory(filter.dataset.filter)));
+  document.querySelectorAll("[data-show-category]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!canFollowHere(event)) return;
+      event.preventDefault();
+      showCategory(link.dataset.showCategory);
+      goToSection(link.hash);
+    });
+  });
+  document.querySelector('.nav a[href="#formats"]')?.addEventListener("click", () => showCategory("all"));
+
+  // Every booking link opens the form; stable IDs preserve the exact selection.
   const toggleBtn = document.getElementById("toggleBookingBtn");
   const closeBtn = document.getElementById("closeBookingBtn");
   const drawer = document.getElementById("bookingDrawer");
+  const bookingTitle = document.getElementById("bookingTitle");
   const tariffSelect = document.querySelector("#leadForm select[name='tariff']");
   const leadForm = document.getElementById("leadForm");
   const formStatus = document.getElementById("formStatus");
+  let bookingOpener = null;
 
-  function openDrawer(selectedTariffText) {
+  function setDrawerOpen(isOpen) {
     if (!drawer || !toggleBtn) return;
+    drawer.hidden = !isOpen;
+    toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    toggleBtn.textContent = isOpen ? "Свернуть форму" : "Оставить заявку";
+  }
 
-    if (selectedTariffText && tariffSelect) {
-      const normalized = selectedTariffText.toLowerCase();
-      const matchedOption = Array.from(tariffSelect.options).find((opt) =>
-        normalized.includes(opt.text.split("—")[0].trim().toLowerCase().slice(0, 18))
-      );
-      if (matchedOption) {
-        tariffSelect.value = matchedOption.value;
-      }
-    }
-
-    drawer.hidden = false;
-    toggleBtn.setAttribute("aria-expanded", "true");
+  function focusBooking() {
+    bookingTitle?.focus({ preventScroll: true });
+    drawer?.scrollIntoView({ block: "start" });
   }
 
   function closeDrawer() {
-    if (!drawer || !toggleBtn) return;
-    drawer.hidden = true;
-    toggleBtn.setAttribute("aria-expanded", "false");
+    setDrawerOpen(false);
+    if (window.location.hash === "#bookingDrawer") {
+      window.history.replaceState(null, "", "#bottom-cta");
+    }
+    const returnTo = bookingOpener?.getClientRects().length ? bookingOpener : toggleBtn;
+    returnTo?.focus();
+    returnTo?.scrollIntoView({ block: "nearest" });
   }
 
   if (toggleBtn && drawer) {
+    toggleBtn.hidden = false;
+    if (closeBtn) closeBtn.hidden = false;
+    setDrawerOpen(window.location.hash === "#bookingDrawer");
     toggleBtn.addEventListener("click", () => {
-      const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
-      if (isExpanded) {
-        closeDrawer();
+      if (drawer.hidden) {
+        bookingOpener = toggleBtn;
+        setDrawerOpen(true);
+        focusBooking();
       } else {
-        openDrawer();
+        closeDrawer();
       }
+    });
+    closeBtn?.addEventListener("click", closeDrawer);
+    drawer.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && event.target !== tariffSelect) closeDrawer();
+    });
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#bookingDrawer") setDrawerOpen(true);
     });
   }
 
-  if (closeBtn) {
-    closeBtn.addEventListener("click", closeDrawer);
-  }
-
-  // Открытие формы и подстановка тарифа при клике на "Записаться" в карточке тарифа
-  document.querySelectorAll(".tariff-card .btn").forEach((btn) => {
-    btn.addEventListener("click", (event) => {
-      const card = event.currentTarget.closest(".tariff-card");
-      const title = card ? card.querySelector("h3")?.textContent?.trim() : "";
-      openDrawer(title);
+  document.querySelectorAll("[data-open-booking]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!canFollowHere(event)) return;
+      event.preventDefault();
+      bookingOpener = link;
+      const tariffKey = link.dataset.tariff;
+      if (tariffKey && tariffSelect) {
+        const match = Array.from(tariffSelect.options).find((option) => option.dataset.tariff === tariffKey);
+        if (match) tariffSelect.value = match.value;
+      }
+      setDrawerOpen(true);
+      if (window.location.hash !== "#bookingDrawer") {
+        window.history.pushState(null, "", "#bookingDrawer");
+      }
+      focusBooking();
     });
   });
 
@@ -166,8 +242,11 @@
   if (leadForm) {
     leadForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (leadForm.getAttribute("aria-busy") === "true") return;
+      leadForm.setAttribute("aria-busy", "true");
       if (formStatus) {
-        formStatus.textContent = "Отправляем заявку...";
+        formStatus.dataset.state = "pending";
+        formStatus.textContent = "Отправляем заявку…";
       }
 
       const submitBtn = leadForm.querySelector("button[type='submit']");
@@ -183,18 +262,22 @@
         if (response.ok) {
           leadForm.reset();
           if (formStatus) {
-            formStatus.textContent = "Заявка отправлена! Я свяжусь с вами в ближайшее время.";
+            formStatus.dataset.state = "success";
+            formStatus.textContent = "Заявка отправлена. Я свяжусь с вами по указанному контакту.";
           }
         } else {
           if (formStatus) {
-            formStatus.textContent = "Не удалось отправить заявку. Попробуйте ещё раз или напишите напрямую.";
+            formStatus.dataset.state = "error";
+            formStatus.textContent = "Заявка не отправилась. Заполненные поля сохранены, попробуйте ещё раз.";
           }
         }
       } catch {
         if (formStatus) {
-          formStatus.textContent = "Ошибка сети. Проверьте подключение к интернету и попробуйте снова.";
+          formStatus.dataset.state = "error";
+          formStatus.textContent = "Нет связи с сервером. Проверьте подключение и повторите отправку.";
         }
       } finally {
+        leadForm.removeAttribute("aria-busy");
         if (submitBtn) submitBtn.disabled = false;
       }
     });
@@ -239,7 +322,8 @@
       const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
       const applyTheme = () => setSiteTheme(nextTheme);
 
-      if (typeof document.startViewTransition !== "function") {
+      if (typeof document.startViewTransition !== "function" ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         applyTheme();
         return;
       }
@@ -277,25 +361,28 @@
   }
 
   if (mobileMenuToggle && siteNav) {
+    document.documentElement.classList.add("nav-enhanced");
     mobileMenuToggle.addEventListener("click", () => {
       const isOpen = mobileMenuToggle.getAttribute("aria-expanded") === "true";
       setMobileMenuOpen(!isOpen);
     });
 
-    siteNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMobileMenuOpen(false));
-    });
-
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setMobileMenuOpen(false);
+      if (event.key === "Escape" && mobileMenuToggle.getAttribute("aria-expanded") === "true") {
+        setMobileMenuOpen(false);
+        mobileMenuToggle.focus();
+      }
     });
 
     document.addEventListener("click", (event) => {
-      if (!event.target.closest(".header")) setMobileMenuOpen(false);
+      const headerDestination = event.target.closest(".header .logo, .header [data-open-booking]");
+      if (!event.target.closest(".header") || (headerDestination && canFollowHere(event))) {
+        setMobileMenuOpen(false);
+      }
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) setMobileMenuOpen(false);
+      if (window.innerWidth > 980) setMobileMenuOpen(false);
     });
   }
 

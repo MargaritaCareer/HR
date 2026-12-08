@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAREER LAB HR — Карьерный консультант</title>
+  <title>CAREER LAB HR — Карьерные консультации для руководителей и экспертов</title>
+  <meta name="description" content="Карьерная стратегия, резюме, подготовка к собеседованию и сопровождение поиска работы для руководителей и экспертов. Форматы, цены и запись на консультацию." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
@@ -16,15 +17,18 @@
   </script>
   <link rel="stylesheet" href="style.css?v=blue-gold-dark-v3" />
   <link rel="stylesheet" href="site-theme-v3.css?v=profile-photo-v1" />
+  <link rel="stylesheet" href="experience.css?v=visitor-v3" />
 </head>
 <body>
+  <a class="skip-link" href="#top">Перейти к содержанию</a>
   <header class="header">
     <div class="container header__inner">
       <a class="logo" href="#top">CAREER LAB HR</a>
       <nav class="nav" id="siteNav" aria-label="Навигация по разделам">
-        <a href="#about">Обо мне</a>
-        <a href="#help">С чем помогу</a>
+        <a href="#help">Услуги</a>
         <a href="#formats">Тарифы</a>
+        <a href="#about">Обо мне</a>
+        <a href="#faq">Вопросы</a>
         <span class="nav__indicator" aria-hidden="true"></span>
       </nav>
       <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
@@ -35,23 +39,23 @@
         <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span class="theme-toggle__text">Тёмная тема</span>
       </button>
-      <a class="btn btn--primary" href="#bottom-cta">Записаться</a>
+      <a class="btn btn--primary header-booking" href="#bookingDrawer" data-open-booking>Записаться</a>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__content">
           <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>15 лет в HR • 8 лет в карьерном консультировании</p>
-          <h1>Карьерный консультант для руководителей, топ-менеджеров и экспертов.</h1>
+          <h1>Следующий шаг в карьере руководителя или эксперта</h1>
           <p class="lead">
-            Помогаю выстроить сильное позиционирование, подготовиться к сложным собеседованиям
-            и выйти на новый уровень дохода.
+            Помогу выбрать карьерное направление, собрать убедительное резюме
+            и подготовиться к сложному собеседованию.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#formats">Выбрать формат работы <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="#help">С чем я помогаю</a>
+            <a class="btn btn--primary" href="#help">Найти решение для своей задачи</a>
+            <a class="btn btn--ghost" href="#formats" data-show-category="all">Смотреть тарифы</a>
           </div>
         </div>
 
@@ -67,9 +71,9 @@
               <p>Три шага, чтобы увидеть свою ценность и выбрать направление.</p>
             </div>
             <div class="career-route">
-              <div class="career-route__step"><span class="career-route__number">01</span><div><strong>Опыт</strong><small>Собрать достижения</small></div><i>↗</i></div>
-              <div class="career-route__step"><span class="career-route__number">02</span><div><strong>Позиционирование</strong><small>Показать свою ценность</small></div><i>↗</i></div>
-              <div class="career-route__step"><span class="career-route__number">03</span><div><strong>Следующий шаг</strong><small>Составить план действий</small></div><i>↗</i></div>
+              <div class="career-route__step"><span class="career-route__number">01</span><div><strong>Опыт</strong><small>Собрать достижения</small></div></div>
+              <div class="career-route__step"><span class="career-route__number">02</span><div><strong>Позиционирование</strong><small>Показать свою ценность</small></div></div>
+              <div class="career-route__step"><span class="career-route__number">03</span><div><strong>Следующий шаг</strong><small>Составить план действий</small></div></div>
             </div>
             <div class="career-board__footer"><span></span>СТРАТЕГИЯ <i></i> УВЕРЕННОСТЬ <i></i> РЕЗУЛЬТАТ</div>
           </div>
@@ -77,16 +81,130 @@
         </aside>
 
         <div class="metrics">
-          <div class="metric-card"><div class="metric-card__value">5400+</div><p>Подготовленных резюме и сопроводительных писем из фактов, точных фраз и убедительных достижений.</p></div>
-          <div class="metric-card"><div class="metric-card__value">3800+</div><p>Индивидуальных встреч по поиску работы и интервью — клиенты рекомендуют знакомым и коллегам.</p></div>
+          <div class="metric-card"><div class="metric-card__value">5400+</div><p>Подготовленных резюме и сопроводительных писем</p></div>
+          <div class="metric-card"><div class="metric-card__value">3800+</div><p>Индивидуальных встреч по поиску работы и подготовке к интервью</p></div>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt" id="about">
+    <section class="section" id="help" aria-labelledby="helpTitle">
       <div class="container">
         <div class="section__head">
-          <h2>Обо мне</h2>
+          <h2 id="helpTitle">С какой задачей вы пришли?</h2>
+          <p>Выберите цель, чтобы увидеть подходящие форматы работы.</p>
+        </div>
+        <div class="cards">
+          <article class="card service-card">
+            <h3>Определить карьерный шаг</h3>
+            <p>Разберём, куда двигаться и как подготовиться к поиску работы или росту внутри компании. При необходимости составим план развития на 6–12 месяцев.</p>
+            <a class="service-card__link" href="#formats" data-show-category="strategy">Форматы для карьерной стратегии</a>
+          </article>
+          <article class="card service-card">
+            <h3>Обновить резюме</h3>
+            <p>Соберём достижения и сформулируем опыт для нужной роли. При необходимости подготовим сопроводительное письмо.</p>
+            <a class="service-card__link" href="#formats" data-show-category="resume">Форматы с резюме</a>
+          </article>
+          <article class="card service-card">
+            <h3>Подготовиться к интервью</h3>
+            <p>Отработаем самопрезентацию и ответы на сложные вопросы. Можно провести репетицию собеседования онлайн.</p>
+            <a class="service-card__link" href="#formats" data-show-category="interview">Форматы для интервью</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="formats" aria-labelledby="formatsTitle">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="formatsTitle" tabindex="-1">Форматы и цены</h2>
+          <p>Сравните, что входит в каждый формат. Дату и время согласуем после заявки.</p>
+        </div>
+        <div class="tariff-tools" id="tariffTools" hidden>
+          <div class="tariff-filters" role="group" aria-label="Фильтр по цели">
+            <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Все форматы</button>
+            <button type="button" class="filter-chip" data-filter="strategy" aria-pressed="false">Карьерная стратегия</button>
+            <button type="button" class="filter-chip" data-filter="resume" aria-pressed="false">Резюме</button>
+            <button type="button" class="filter-chip" data-filter="interview" aria-pressed="false">Интервью</button>
+          </div>
+          <p class="tariff-count" id="tariffCount" role="status">Найдено: 6 из 6</p>
+        </div>
+        <div class="cards tariffs-grid">
+          <article class="card tariff-card" data-tariff="career-consultation" data-categories="strategy">
+            <span class="offer-tag">Стратегия</span>
+            <h3>Карьерная консультация</h3>
+            <p>Когда нужно выбрать направление, понять, как искать работу, или решить, как расти в текущей роли.</p>
+            <p class="offer-result"><strong>Что входит</strong>Разбор вашей ситуации и следующих шагов.</p>
+            <div class="tariff-card__price">
+              <span class="price-current">10 000 ₽</span>
+            </div>
+            <a class="btn btn--primary" href="#bookingDrawer" data-open-booking data-tariff="career-consultation"><span class="sr-only">Карьерная консультация: </span>Выбрать тариф</a>
+          </article>
+
+          <article class="card tariff-card" data-tariff="job-search" data-categories="strategy resume interview">
+            <span class="offer-tag">3 встречи</span>
+            <h3>Поиск работы «под ключ»</h3>
+            <p>Когда нужна помощь на нескольких этапах поиска.</p>
+            <p class="offer-result"><strong>Что входит</strong>Карьерная цель и стратегия поиска, резюме и письмо, подготовка к интервью или онлайн-репетиция.</p>
+            <div class="tariff-card__price">
+              <del class="price-old"><span class="sr-only">Прежняя цена: </span>33 000 ₽</del>
+              <span class="price-current">28 000 ₽</span>
+            </div>
+            <a class="btn btn--primary" href="#bookingDrawer" data-open-booking data-tariff="job-search"><span class="sr-only">Поиск работы «под ключ»: </span>Выбрать тариф</a>
+          </article>
+
+          <article class="card tariff-card" data-tariff="resume-and-letter" data-categories="resume">
+            <span class="offer-tag">Резюме и письмо</span>
+            <h3>Резюме и сопроводительное письмо</h3>
+            <p>Когда хотите откликаться на вакансии с готовыми материалами.</p>
+            <p class="offer-result"><strong>Что входит</strong>Резюме и сопроводительное письмо.</p>
+            <div class="tariff-card__price">
+              <span class="price-current">12 000 ₽</span>
+            </div>
+            <a class="btn btn--primary" href="#bookingDrawer" data-open-booking data-tariff="resume-and-letter"><span class="sr-only">Резюме и сопроводительное письмо: </span>Выбрать тариф</a>
+          </article>
+
+          <article class="card tariff-card" data-tariff="resume-letter-and-consultation" data-categories="strategy resume">
+            <span class="offer-tag">Резюме и стратегия</span>
+            <h3>Резюме, письмо и консультация</h3>
+            <p>Когда нужны и материалы для откликов, и разбор карьерных вопросов.</p>
+            <p class="offer-result"><strong>Что входит</strong>Резюме, сопроводительное письмо и карьерная консультация.</p>
+            <div class="tariff-card__price">
+              <del class="price-old"><span class="sr-only">Прежняя цена: </span>22 000 ₽</del>
+              <span class="price-current">15 000 ₽</span>
+            </div>
+            <a class="btn btn--primary" href="#bookingDrawer" data-open-booking data-tariff="resume-letter-and-consultation"><span class="sr-only">Резюме, письмо и консультация: </span>Выбрать тариф</a>
+          </article>
+
+          <article class="card tariff-card" data-tariff="resume" data-categories="resume">
+            <span class="offer-tag">Резюме</span>
+            <h3>Готовое резюме</h3>
+            <p>Когда сопроводительное письмо и отдельная консультация не нужны.</p>
+            <p class="offer-result"><strong>Что входит</strong>Резюме с акцентом на ваш опыт и достижения.</p>
+            <div class="tariff-card__price">
+              <span class="price-current">10 000 ₽</span>
+            </div>
+            <a class="btn btn--primary" href="#bookingDrawer" data-open-booking data-tariff="resume"><span class="sr-only">Готовое резюме: </span>Выбрать тариф</a>
+          </article>
+
+          <article class="card tariff-card" data-tariff="interview" data-categories="interview">
+            <span class="offer-tag">Интервью</span>
+            <h3>Подготовка к собеседованию</h3>
+            <p>Когда предстоит интервью или хочется заранее потренироваться.</p>
+            <p class="offer-result"><strong>Что входит</strong>Подготовка к HR-интервью или онлайн-репетиция собеседования.</p>
+            <div class="tariff-card__price">
+              <span class="price-current">11 000 ₽</span>
+            </div>
+            <a class="btn btn--primary" href="#bookingDrawer" data-open-booking data-tariff="interview"><span class="sr-only">Подготовка к собеседованию: </span>Выбрать тариф</a>
+          </article>
+        </div>
+        <p class="tariff-assist">Не уверены, с чего начать? <a href="#bookingDrawer" data-open-booking>Опишите задачу в заявке</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="aboutTitle">Обо мне</h2>
           <p>Практический опыт в найме и карьерном сопровождении руководителей и экспертов.</p>
         </div>
 
@@ -99,110 +217,52 @@
               Трудоустройство топ-менеджеров, руководителей и экспертов в крупные компании:
               Газпром, Сибур, Роснефть, Яндекс, Сбер, ВТБ, Данон и др.
             </p>
-            <a class="btn btn--secondary" href="#bottom-cta">Обсудить задачу</a>
+            <a class="btn btn--secondary" href="#bookingDrawer" data-open-booking>Обсудить задачу</a>
           </div>
         </aside>
       </div>
     </section>
 
-    <section class="section" id="help">
+    <section class="section process-section" id="process" aria-labelledby="processTitle">
       <div class="container">
         <div class="section__head">
-          <h2>С чем помогу</h2>
-          <p>Системная работа под вашу цель — от аудита резюме до уверенного прохождения сложных интервью.</p>
+          <h2 id="processTitle">Как начать</h2>
         </div>
-
-        <div class="cards">
-          <article class="card">
-            <span class="card__num">01</span>
-            <h3>Подготовка к смене работы и рост дохода</h3>
-            <p>Выстроим стратегию выхода на рынок, сократим время поиска и усилим переговорную позицию по офферу.</p>
-          </article>
-
-          <article class="card">
-            <span class="card__num">02</span>
-            <h3>Пошаговый карьерный план</h3>
-            <p>Составим понятный маршрут развития на 6–12 месяцев под вашу цель внутри компании или на внешнем рынке.</p>
-          </article>
-
-          <article class="card">
-            <span class="card__num">03</span>
-            <h3>Аудит и убедительное резюме</h3>
-            <p>Упакуем опыт в сильные метрики и результаты, чтобы рекрутеры и заказчики видели в вас сильного кандидата.</p>
-          </article>
-        </div>
+        <ol class="process-list">
+          <li><span class="process-list__step" aria-hidden="true">1</span><div><h3>Выберите формат</h3><p>Если нужный вариант пока не ясен, оставьте заявку без выбранного тарифа.</p></div></li>
+          <li><span class="process-list__step" aria-hidden="true">2</span><div><h3>Коротко опишите задачу</h3><p>Напишите, чего хотите добиться или к какому событию готовитесь. Оставьте телефон или Telegram.</p></div></li>
+          <li><span class="process-list__step" aria-hidden="true">3</span><div><h3>Согласуем время</h3><p>Я свяжусь с вами по указанному контакту, чтобы обсудить запрос и подобрать удобное время.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <section class="section section--alt" id="formats">
-      <div class="container">
+    <section class="section section--alt faq-section" id="faq" aria-labelledby="faqTitle">
+      <div class="container faq-layout">
         <div class="section__head">
-          <h2>Тарифы и форматы работы</h2>
-          <p>Выберите подходящий формат консультации или пакет сопровождения под вашу задачу.</p>
+          <h2 id="faqTitle">Частые вопросы</h2>
+          <p>Что полезно знать перед записью.</p>
         </div>
-
-        <div class="cards tariffs-grid">
-          <article class="card tariff-card">
-            <h3>Карьерная консультация</h3>
-            <p>Консультация для ответов на вопросы по теме поиска работы и развития карьеры.</p>
-            <p class="tariff-card__date">Ближайшая запись 8 декабря 2026</p>
-            <div class="tariff-card__price">
-              <span class="price-current">10 000 ₽</span>
-            </div>
-            <a class="btn btn--primary" href="#bottom-cta">Записаться</a>
-          </article>
-
-          <article class="card tariff-card">
-            <h3>Подготовка к поиску работы «под ключ» (3 встречи)</h3>
-            <p>Пакет из 3-х консультаций для формирования карьерной цели и стратегии поиска работы, разработки продающего резюме и сопроводительного письма, подготовки к интервью или репетиции собеседования онлайн.</p>
-            <p class="tariff-card__date">Ближайшая запись 8 декабря 2026</p>
-            <div class="tariff-card__price">
-              <span class="price-old">33 000 ₽</span>
-              <span class="price-current">28 000 ₽</span>
-            </div>
-            <a class="btn btn--primary" href="#bottom-cta">Записаться</a>
-          </article>
-
-          <article class="card tariff-card">
-            <h3>Готовое резюме + сопроводительное письмо</h3>
-            <p>Консультация для создания эффективного резюме и продающего сопроводительного письма.</p>
-            <p class="tariff-card__date">Ближайшая запись 8 декабря 2026</p>
-            <div class="tariff-card__price">
-              <span class="price-current">12 000 ₽</span>
-            </div>
-            <a class="btn btn--primary" href="#bottom-cta">Записаться</a>
-          </article>
-
-          <article class="card tariff-card">
-            <h3>Готовое резюме + сопроводительное письмо + карьерная консультация</h3>
-            <p>Консультация для получения ответов на вопросы по теме поиска работы и развития карьеры, создания эффективного резюме и продающего сопроводительного письма.</p>
-            <p class="tariff-card__date">Ближайшая запись 8 декабря 2026</p>
-            <div class="tariff-card__price">
-              <span class="price-old">22 000 ₽</span>
-              <span class="price-current">15 000 ₽</span>
-            </div>
-            <a class="btn btn--primary" href="#bottom-cta">Записаться</a>
-          </article>
-
-          <article class="card tariff-card">
-            <h3>Готовое резюме</h3>
-            <p>Консультация для создания эффективного резюме.</p>
-            <p class="tariff-card__date">Ближайшая запись 8 декабря 2026</p>
-            <div class="tariff-card__price">
-              <span class="price-current">10 000 ₽</span>
-            </div>
-            <a class="btn btn--primary" href="#bottom-cta">Записаться</a>
-          </article>
-
-          <article class="card tariff-card">
-            <h3>Подготовка к интервью или репетиция собеседования онлайн</h3>
-            <p>Консультация для эффективной подготовки к HR-интервью или репетиции собеседования онлайн.</p>
-            <p class="tariff-card__date">Ближайшая запись 8 декабря 2026</p>
-            <div class="tariff-card__price">
-              <span class="price-current">11 000 ₽</span>
-            </div>
-            <a class="btn btn--primary" href="#bottom-cta">Записаться</a>
-          </article>
+        <div class="faq-list">
+          <details>
+            <summary>С кем вы работаете?</summary>
+            <p>С руководителями, топ-менеджерами и экспертами, которые хотят сменить работу, вырасти внутри компании или лучше представить свой опыт на рынке.</p>
+          </details>
+          <details>
+            <summary>Можно ли заказать только резюме?</summary>
+            <p>Да. Выберите «Готовое резюме». Если для откликов нужно ещё и сопроводительное письмо, для этого есть отдельный формат.</p>
+          </details>
+          <details>
+            <summary>Чем пакет из трёх встреч отличается от консультации?</summary>
+            <p>На карьерной консультации разбираем ваши карьерные вопросы. В пакете также работаем над целью и стратегией поиска, резюме и письмом, подготовкой к интервью.</p>
+          </details>
+          <details>
+            <summary>Что указать в заявке, если я не знаю, какой формат выбрать?</summary>
+            <p>Оставьте тариф «Пока не определился» и опишите цель: например, «хочу перейти на руководящую роль» или «скоро интервью, нужна репетиция».</p>
+          </details>
+          <details>
+            <summary>Я записан на конкретное время сразу после отправки?</summary>
+            <p>Нет, форма отправляет запрос. Дату и время согласуем отдельно.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -211,57 +271,60 @@
       <div class="container">
         <div class="cta__box">
           <div>
-            <h2>Готовы начать работу над карьерой?</h2>
-            <p>Нажмите кнопку, чтобы открыть форму записи — свяжусь и подберём удобное время.</p>
+            <h2>Обсудим вашу карьерную задачу?</h2>
+            <p>Оставьте контакт. Я свяжусь с вами, чтобы уточнить запрос и согласовать время.</p>
           </div>
           <button
             class="btn btn--primary"
             id="toggleBookingBtn"
             type="button"
-            aria-expanded="false"
+            aria-expanded="true"
             aria-controls="bookingDrawer"
+            hidden
           >
             Оставить заявку
           </button>
         </div>
 
-        <div class="booking-drawer" id="bookingDrawer" hidden>
+        <div class="booking-drawer" id="bookingDrawer" role="region" aria-labelledby="bookingTitle">
           <div class="booking-drawer__inner">
             <div class="booking-drawer__head">
-              <h3>Заявка на консультацию</h3>
-              <button class="booking-close" id="closeBookingBtn" type="button" aria-label="Скрыть форму">
+              <h3 id="bookingTitle" tabindex="-1">Заявка на консультацию</h3>
+              <button class="booking-close" id="closeBookingBtn" type="button" aria-label="Скрыть форму" hidden>
                 Свернуть
               </button>
             </div>
 
-            <form class="lead-form" id="leadForm" action="https://formspree.io/f/xeakorrn" method="POST">
+            <p class="booking-note" id="bookingNote">Это запрос на консультацию, а не подтверждение записи. Для первого контакта не нужны документы или личные данные помимо имени и способа связи.</p>
+            <form class="lead-form" id="leadForm" aria-describedby="bookingNote" action="https://formspree.io/f/xeakorrn" method="POST">
               <div class="form-row">
                 <label class="field">
                   <span>Имя</span>
-                  <input type="text" name="name" required placeholder="Ваше имя" />
+                  <input type="text" name="name" required autocomplete="name" placeholder="Как к вам обращаться" />
                 </label>
 
                 <label class="field">
                   <span>Telegram или телефон</span>
-                  <input type="text" name="contact" required placeholder="@username или +7..." />
+                  <input type="text" name="contact" required spellcheck="false" autocapitalize="off" placeholder="@username или номер телефона" />
                 </label>
               </div>
 
               <label class="field">
                 <span>Тариф</span>
                 <select name="tariff">
-                  <option value="Карьерная консультация (10 000 ₽)">Карьерная консультация — 10 000 ₽</option>
-                  <option value="Подготовка к поиску работы «под ключ» (28 000 ₽)">Подготовка к поиску работы «под ключ» (3 встречи) — 28 000 ₽</option>
-                  <option value="Готовое резюме + сопроводительное письмо (12 000 ₽)">Готовое резюме + сопроводительное письмо — 12 000 ₽</option>
-                  <option value="Резюме + письмо + консультация (15 000 ₽)">Готовое резюме + сопроводительное письмо + консультация — 15 000 ₽</option>
-                  <option value="Готовое резюме (10 000 ₽)">Готовое резюме — 10 000 ₽</option>
-                  <option value="Подготовка к интервью (11 000 ₽)">Подготовка к интервью или репетиция онлайн — 11 000 ₽</option>
+                  <option value="Пока не определился">Пока не определился</option>
+                  <option data-tariff="career-consultation" value="Карьерная консультация (10 000 ₽)">Карьерная консультация · 10 000 ₽</option>
+                  <option data-tariff="job-search" value="Подготовка к поиску работы «под ключ» (28 000 ₽)">Поиск работы «под ключ» · 28 000 ₽</option>
+                  <option data-tariff="resume-and-letter" value="Готовое резюме + сопроводительное письмо (12 000 ₽)">Резюме и сопроводительное письмо · 12 000 ₽</option>
+                  <option data-tariff="resume-letter-and-consultation" value="Резюме + письмо + консультация (15 000 ₽)">Резюме, письмо и консультация · 15 000 ₽</option>
+                  <option data-tariff="resume" value="Готовое резюме (10 000 ₽)">Готовое резюме · 10 000 ₽</option>
+                  <option data-tariff="interview" value="Подготовка к интервью (11 000 ₽)">Подготовка к собеседованию · 11 000 ₽</option>
                 </select>
               </label>
 
               <label class="field">
                 <span>Комментарий (необязательно)</span>
-                <textarea name="message" rows="3" placeholder="Коротко о задаче или удобном времени"></textarea>
+                <textarea name="message" rows="3" placeholder="Например: готовлюсь к интервью на руководящую должность"></textarea>
               </label>
 
               <div class="hp-field" aria-hidden="true">
@@ -288,77 +351,6 @@
     </div>
   </footer>
 
-  <script src="site-theme-v3.js?v=nav-indicator-v1"></script>
-  
-  <script>
-    (() => {
-      let activeFrame = 0;
-      let originalScrollBehavior = "";
-
-      const restoreNativeScroll = () => {
-        if (!activeFrame) return;
-        cancelAnimationFrame(activeFrame);
-        activeFrame = 0;
-        document.documentElement.style.scrollBehavior = originalScrollBehavior;
-      };
-
-      document.querySelectorAll('a[href^="#"]').forEach((link) => {
-        link.addEventListener("click", (event) => {
-          const hash = link.getAttribute("href");
-          if (!hash || hash === "#") return;
-
-          let targetId;
-          try {
-            targetId = decodeURIComponent(hash.slice(1));
-          } catch (error) {
-            return;
-          }
-
-          const target = document.getElementById(targetId);
-          if (!target) return;
-
-          event.preventDefault();
-          if (window.location.hash !== hash) {
-            window.history.pushState(null, "", hash);
-          }
-
-          restoreNativeScroll();
-
-          const root = document.documentElement;
-          const startY = window.scrollY;
-          const headerHeight = document.querySelector(".header")?.offsetHeight || 0;
-          const targetY = Math.max(0, target.getBoundingClientRect().top + startY - headerHeight - 12);
-          const distance = targetY - startY;
-          if (Math.abs(distance) < 2) return;
-
-          const duration = Math.min(900, Math.max(420, Math.abs(distance) * 0.45));
-          let startTime = 0;
-          originalScrollBehavior = root.style.scrollBehavior;
-          root.style.scrollBehavior = "auto";
-
-          const animate = (time) => {
-            if (!startTime) startTime = time;
-            const progress = Math.min((time - startTime) / duration, 1);
-            const eased = progress < 0.5
-              ? 4 * progress * progress * progress
-              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-            window.scrollTo(0, startY + distance * eased);
-            if (progress < 1) {
-              activeFrame = requestAnimationFrame(animate);
-            } else {
-              activeFrame = 0;
-              root.style.scrollBehavior = originalScrollBehavior;
-            }
-          };
-
-          activeFrame = requestAnimationFrame(animate);
-        });
-      });
-
-      window.addEventListener("wheel", restoreNativeScroll, { passive: true });
-      window.addEventListener("touchstart", restoreNativeScroll, { passive: true });
-    })();
-  </script>
+  <script src="site-theme-v3.js?v=visitor-v3"></script>
 </body>
 </html>

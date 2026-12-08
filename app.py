@@ -1,10 +1,34 @@
-from flask import Flask, render_template
+from pathlib import Path
 
-app = Flask(__name__)
+from flask import Flask, abort, send_from_directory
 
-@app.route('/')
+app = Flask(__name__, static_folder=None)
+SITE_ROOT = Path(__file__).resolve().parent
+SITE_FILES = {
+    "style.css",
+    "site-theme-v3.css",
+    "experience.css",
+    "site-theme-v3.js",
+}
+
+
+@app.get("/")
+@app.get("/index.html")
 def index():
-    return render_template('index.html')
+    return send_from_directory(SITE_ROOT, "index.html")
 
-if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=8080)
+
+@app.get("/<filename>")
+def site_file(filename):
+    if filename not in SITE_FILES:
+        abort(404)
+    return send_from_directory(SITE_ROOT, filename)
+
+
+@app.get("/assets/<path:filename>")
+def asset(filename):
+    return send_from_directory(SITE_ROOT / "assets", filename)
+
+
+if __name__ == "__main__":
+    app.run(port=8080)
